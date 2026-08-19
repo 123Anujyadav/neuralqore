@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" fill="none">
+  <defs>
+    <linearGradient id="mint-grad-1" x1="0" y1="0" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7EF8C4" />
+      <stop offset="50%" stop-color="#5CF2B0" />
+      <stop offset="100%" stop-color="#10B981" />
+    </linearGradient>
+    <linearGradient id="emerald-grad-1" x1="44" y1="0" x2="0" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#34D399" />
+      <stop offset="50%" stop-color="#059669" />
+      <stop offset="100%" stop-color="#064E3B" />
+    </linearGradient>
+    <linearGradient id="facet-grad-1" x1="22" y1="4" x2="22" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A7F3D0" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#047857" stop-opacity="0.3" />
+    </linearGradient>
+    <radialGradient id="glow-core-1" cx="22" cy="22" r="18" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5CF2B0" stop-opacity="0.25" />
+      <stop offset="100%" stop-color="#5CF2B0" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Ambient Glow -->
+  <circle cx="22" cy="22" r="18" fill="url(#glow-core-1)" />
+
+  <!-- Outer Precision Hexagonal Frame (Subtle) -->
+  <polygon points="22,4 37.5,13 37.5,31 22,40 6.5,31 6.5,13" 
+           stroke="#5CF2B0" stroke-width="1.2" stroke-opacity="0.22" stroke-linejoin="round" fill="none" />
+
+  <!-- Left Facet: Ascending 'A' Beam -->
+  <path d="M22 6 L36 30 L30 30 L22 16 L14 30 L8 30 Z" 
+        fill="url(#mint-grad-1)" />
+
+  <!-- Dynamic 'S' Software Cross-Ribbon (Interlocking through Apex) -->
+  <path d="M14 24 C14 18 20 14 26 14 C31 14 35 17 35 21 C35 26 30 28 24 29 C18 30 13 32 13 37 C13 39 15 40 18 40 L30 40 L28 36 L18 36 C16.5 36 16 35.5 16 34.5 C16 32 20 31 26 30 C33 28.5 38 25.5 38 20 C38 13.5 31.5 10 24 10 C18 10 12 13.5 10 18 Z" 
+        fill="url(#emerald-grad-1)" opacity="0.95" />
+
+  <!-- Intelligent Core Node / Nexus Point -->
+  <circle cx="22" cy="22" r="3" fill="#F0FDF4" />
+  <circle cx="22" cy="22" r="5" stroke="#5CF2B0" stroke-width="1" fill="none" opacity="0.8" />
+  <line x1="22" y1="19" x2="22" y2="8" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" opacity="0.9" />
+</svg>

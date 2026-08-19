@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <rect width="32" height="32" rx="8" fill="#0A1817"/>
+  <rect width="32" height="32" rx="8" stroke="#5CF2B0" stroke-width="1.2" stroke-opacity="0.3"/>
+  <defs>
+    <linearGradient id="fav-mint" x1="4" y1="28" x2="16" y2="4" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="50%" stop-color="#5CF2B0"/>
+      <stop offset="100%" stop-color="#A7F3D0"/>
+    </linearGradient>
+    <linearGradient id="fav-emerald" x1="8" y1="8" x2="26" y2="26" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5CF2B0"/>
+      <stop offset="50%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+  </defs>
+  <!-- Ascending 'A' Vector -->
+  <path d="M16 6 L25.5 23 L21.5 23 L16 13 L10.5 23 L6.5 23 Z" fill="url(#fav-mint)"/>
+  <!-- Interlocking 'S' Wave -->
+  <path d="M9 17 C9 13.5 12 11 16 11 C19.5 11 22.5 12.8 23.8 15 L20.5 17 C19.8 15.8 18.2 14.8 16 14.8 C13.8 14.8 12.5 15.8 12.5 17.2 C12.5 18.8 13.8 19.6 17 20.4 C20.8 21.4 23.5 23 23.5 26.2 C23.5 29.5 20.2 31.5 16 31.5 C11.8 31.5 8.8 29.2 7.8 26.5 L11.2 24.5 C12 26.2 13.8 27.8 16 27.8 C18.2 27.8 19.8 26.8 19.8 25.4 C19.8 23.8 18.2 23 15 22 C11.2 21 9 19.5 9 17 Z" fill="url(#fav-emerald)" opacity="0.95"/>
+  <!-- Core Node -->
+  <circle cx="16" cy="14.5" r="1.6" fill="#FFFFFF"/>
+</svg>

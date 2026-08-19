@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <defs>
+    <linearGradient id="pillar-left" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5CF2B0" />
+      <stop offset="100%" stop-color="#10B981" />
+    </linearGradient>
+    <linearGradient id="pillar-right" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34D399" />
+      <stop offset="100%" stop-color="#059669" />
+    </linearGradient>
+    <linearGradient id="pillar-cross" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A7F3D0" />
+      <stop offset="100%" stop-color="#5CF2B0" />
+    </linearGradient>
+    <linearGradient id="node-sheen" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#7EF8C4" />
+    </linearGradient>
+  </defs>
+
+  <!-- Left Upward Beam (A-Ascent & Lower-S Loop) -->
+  <path d="M12 40 L22 8 C22.6 6 25.4 6 26 8 L36 40 L29.5 40 L24 21.5 L18.5 40 Z" 
+        fill="url(#pillar-left)" />
+
+  <!-- Diagonal Intelligent Flow Wave (S-Dynamic Vector) -->
+  <path d="M10 28 C10 20 18 16 26 16 C31.5 16 36 18.5 38 21.5 L33.5 25 C31.5 22.5 28.5 20.5 25 20.5 C19.5 20.5 15.5 23.5 15.5 27.5 C15.5 31.5 19.5 33.5 26 34.5 C33.5 35.5 38 38 38 43 C38 45.5 36.5 47.5 34 48 L28 48 C31 46 32.5 44 32.5 42 C32.5 39 29 38 23 37 C15 35.5 10 33 10 28 Z" 
+        fill="url(#pillar-right)" opacity="0.9" />
+
+  <!-- Dynamic Cross-Link Beam -->
+  <path d="M16.5 30 L31.5 30 L30 25.5 L18 25.5 Z" 
+        fill="url(#pillar-cross)" opacity="0.95" />
+
+  <!-- Neural Vertex Node at Apex -->
+  <circle cx="24" cy="11" r="2" fill="url(#node-sheen)" />
+</svg>

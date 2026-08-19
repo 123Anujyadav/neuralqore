@@ -1,0 +1,342 @@
+
+> software@0.1.0 dev
+> next dev
+
+▲ Next.js 16.3.0 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://172.25.224.1:3000
+✓ Ready in 717ms
+⚠ Warning: Next.js ignored package-lock.json in C:\Users\abhik because it is outside the current Git repository (C:\Users\abhik\OneDrive\Desktop\software).
+ To use this directory, set `turbopack.root` in your Next.js config.
+
+✓ Running next.config.ts took 56ms
+
+ GET / 200 in 667ms (next.js: 223ms, application-code: 444ms)
+ GET / 200 in 249ms (next.js: 11ms, application-code: 238ms)
+ GET / 200 in 252ms (next.js: 10ms, application-code: 242ms)
+ GET / 200 in 245ms (next.js: 7ms, application-code: 237ms)
+ GET / 200 in 67ms (next.js: 27ms, application-code: 39ms)
+[browser] updating from  115 to  122
+ GET / 200 in 854ms (next.js: 10ms, application-code: 844ms)
+ GET / 200 in 477ms (next.js: 10ms, application-code: 467ms)
+[browser] updating from  115 to  122
+[Server HMR] Update failed, full reload needed: SyntaxError: Identifier 'tl' has already been declared
+    at eval (<anonymous>)
+✓ Compiled in 232ms
+[browser] ./src/components/ui/galaxy-interactive-hero-section.tsx:222:11
+Error: the name `tl` is defined multiple times
+  220 |     if (prefersReducedMotion) return;
+  221 |
+> 222 |     const tl = motion.timeline ? motion.timeline({ delay: 0.2 }) : null;
+      |           ^^
+  223 |     // Since motion doesn't have timeline in this version, we'll use CSS-based entrance
+  224 |   }, []);
+  225 |
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./src/components/ui/galaxy-interactive-hero-section.tsx
+    ./src/app/page.tsx 
+[browser] ./src/components/ui/galaxy-interactive-hero-section.tsx:222:11
+Error: the name `tl` is defined multiple times
+  220 |     if (prefersReducedMotion) return;
+  221 |
+> 222 |     const tl = motion.timeline ? motion.timeline({ delay: 0.2 }) : null;
+      |           ^^
+  223 |     // Since motion doesn't have timeline in this version, we'll use CSS-based entrance
+  224 |   }, []);
+  225 |
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./src/components/ui/galaxy-interactive-hero-section.tsx
+    ./src/app/page.tsx 
+[browser] ./src/components/ui/galaxy-interactive-hero-section.tsx:222:11
+Error: the name `tl` is defined multiple times
+  220 |     if (prefersReducedMotion) return;
+  221 |
+> 222 |     const tl = motion.timeline ? motion.timeline({ delay: 0.2 }) : null;
+      |           ^^
+  223 |     // Since motion doesn't have timeline in this version, we'll use CSS-based entrance
+  224 |   }, []);
+  225 |
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./src/components/ui/galaxy-interactive-hero-section.tsx
+    ./src/app/page.tsx 
+[browser] ./src/components/ui/galaxy-interactive-hero-section.tsx:222:11
+Error: the name `tl` is defined multiple times
+  220 |     if (prefersReducedMotion) return;
+  221 |
+> 222 |     const tl = motion.timeline ? motion.timeline({ delay: 0.2 }) : null;
+      |           ^^
+  223 |     // Since motion doesn't have timeline in this version, we'll use CSS-based entrance
+  224 |   }, []);
+  225 |
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./src/components/ui/galaxy-interactive-hero-section.tsx
+    ./src/app/page.tsx 
+[browser] ./src/components/ui/galaxy-interactive-hero-section.tsx:222:11
+Error: the name `tl` is defined multiple times
+  220 |     if (prefersReducedMotion) return;
+  221 |
+> 222 |     const tl = motion.timeline ? motion.timeline({ delay: 0.2 }) : null;
+      |           ^^
+  223 |     // Since motion doesn't have timeline in this version, we'll use CSS-based entrance
+  224 |   }, []);
+  225 |
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./src/components/ui/galaxy-interactive-hero-section.tsx
+    ./src/app/page.tsx 
+[browser] ./src/components/ui/galaxy-interactive-hero-section.tsx:222:11
+Error: the name `tl` is defined multiple times
+  220 |     if (prefersReducedMotion) return;
+  221 |
+> 222 |     const tl = motion.timeline ? motion.timeline({ delay: 0.2 }) : null;
+      |           ^^
+  223 |     // Since motion doesn't have timeline in this version, we'll use CSS-based entrance
+  224 |   }, []);
+  225 |
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./src/components/ui/galaxy-interactive-hero-section.tsx
+    ./src/app/page.tsx 
+[browser] ./src/components/ui/galaxy-interactive-hero-section.tsx:222:11
+Error: the name `tl` is defined multiple times
+  220 |     if (prefersReducedMotion) return;
+  221 |
+> 222 |     const tl = motion.timeline ? motion.timeline({ delay: 0.2 }) : null;
+      |           ^^
+  223 |     // Since motion doesn't have timeline in this version, we'll use CSS-based entrance
+  224 |   }, []);
+  225 |
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./src/components/ui/galaxy-interactive-hero-section.tsx
+    ./src/app/page.tsx 
+[browser] ./src/components/ui/galaxy-interactive-hero-section.tsx:222:11
+Error: the name `tl` is defined multiple times
+  220 |     if (prefersReducedMotion) return;
+  221 |
+> 222 |     const tl = motion.timeline ? motion.timeline({ delay: 0.2 }) : null;
+      |           ^^
+  223 |     // Since motion doesn't have timeline in this version, we'll use CSS-based entrance
+  224 |   }, []);
+  225 |
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./src/components/ui/galaxy-interactive-hero-section.tsx
+    ./src/app/page.tsx 
+[browser] ./src/components/ui/galaxy-interactive-hero-section.tsx:222:11
+Error: the name `tl` is defined multiple times
+  220 |     if (prefersReducedMotion) return;
+  221 |
+> 222 |     const tl = motion.timeline ? motion.timeline({ delay: 0.2 }) : null;
+      |           ^^
+  223 |     // Since motion doesn't have timeline in this version, we'll use CSS-based entrance
+  224 |   }, []);
+  225 |
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./src/components/ui/galaxy-interactive-hero-section.tsx
+    ./src/app/page.tsx 
+[browser] ./src/components/ui/galaxy-interactive-hero-section.tsx:222:11
+Error: the name `tl` is defined multiple times
+  220 |     if (prefersReducedMotion) return;
+  221 |
+> 222 |     const tl = motion.timeline ? motion.timeline({ delay: 0.2 }) : null;
+      |           ^^
+  223 |     // Since motion doesn't have timeline in this version, we'll use CSS-based entrance
+  224 |   }, []);
+  225 |
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./src/components/ui/galaxy-interactive-hero-section.tsx
+    ./src/app/page.tsx 
+⨯ ./src/components/ui/galaxy-interactive-hero-section.tsx:222:11
+Error: the name `tl` is defined multiple times
+  [90m220 |[0m     [36mif[0m (prefersReducedMotion) [36mreturn[0m;
+  [90m221 |[0m
+[31m[1m>[0m [90m222 |[0m     [36mconst[0m tl = motion.timeline ? motion.timeline({ delay: [35m0.2[0m }) : [36mnull[0m;
+  [90m    |[0m           [31m[1m^^[0m
+  [90m223 |[0m     [90m// Since motion doesn't have timeline in this version, we'll use CSS-based entrance[0m
+  [90m224 |[0m   }, []);
+  [90m225 |[0m
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./src/components/ui/galaxy-interactive-hero-section.tsx
+    ./src/app/page.tsx
+
+
+[browser] ./src/components/ui/galaxy-interactive-hero-section.tsx:222:11
+Error: the name `tl` is defined multiple times
+  220 |     if (prefersReducedMotion) return;
+  221 |
+> 222 |     const tl = motion.timeline ? motion.timeline({ delay: 0.2 }) : null;
+      |           ^^
+  223 |     // Since motion doesn't have timeline in this version, we'll use CSS-based entrance
+  224 |   }, []);
+  225 |
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./src/components/ui/galaxy-interactive-hero-section.tsx
+    ./src/app/page.tsx 
+[browser] ./src/components/ui/galaxy-interactive-hero-section.tsx:222:11
+Error: the name `tl` is defined multiple times
+  220 |     if (prefersReducedMotion) return;
+  221 |
+> 222 |     const tl = motion.timeline ? motion.timeline({ delay: 0.2 }) : null;
+      |           ^^
+  223 |     // Since motion doesn't have timeline in this version, we'll use CSS-based entrance
+  224 |   }, []);
+  225 |
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./src/components/ui/galaxy-interactive-hero-section.tsx
+    ./src/app/page.tsx 
+[browser] ./src/components/ui/galaxy-interactive-hero-section.tsx:222:11
+Error: the name `tl` is defined multiple times
+  220 |     if (prefersReducedMotion) return;
+  221 |
+> 222 |     const tl = motion.timeline ? motion.timeline({ delay: 0.2 }) : null;
+      |           ^^
+  223 |     // Since motion doesn't have timeline in this version, we'll use CSS-based entrance
+  224 |   }, []);
+  225 |
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./src/components/ui/galaxy-interactive-hero-section.tsx
+    ./src/app/page.tsx 
+ GET / 500 in 1829ms (next.js: 1402ms, application-code: 427ms)
+[browser] Uncaught Error: ./src/components/ui/galaxy-interactive-hero-section.tsx:222:11
+Error: the name `tl` is defined multiple times
+  220 |     if (prefersReducedMotion) return;
+  221 |
+> 222 |     const tl = motion.timeline ? motion.timeline({ delay: 0.2 }) : null;
+      |           ^^
+  223 |     // Since motion doesn't have timeline in this version, we'll use CSS-based entrance
+  224 |   }, []);
+  225 |
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./src/components/ui/galaxy-interactive-hero-section.tsx
+    ./src/app/page.tsx
+
+
+    at <unknown> (Error: ./src/components/ui/galaxy-interactive-hero-section.tsx:222:11)
+    at <unknown> (Error: (./src/components/ui/galaxy-interactive-hero-section.tsx:222:11)
+[browser] ./src/components/ui/galaxy-interactive-hero-section.tsx:222:11
+Error: the name `tl` is defined multiple times
+  220 |     if (prefersReducedMotion) return;
+  221 |
+> 222 |     const tl = motion.timeline ? motion.timeline({ delay: 0.2 }) : null;
+      |           ^^
+  223 |     // Since motion doesn't have timeline in this version, we'll use CSS-based entrance
+  224 |   }, []);
+  225 |
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./src/components/ui/galaxy-interactive-hero-section.tsx
+    ./src/app/page.tsx 
+[browser] ./src/components/ui/galaxy-interactive-hero-section.tsx:222:11
+Error: the name `tl` is defined multiple times
+  220 |     if (prefersReducedMotion) return;
+  221 |
+> 222 |     const tl = motion.timeline ? motion.timeline({ delay: 0.2 }) : null;
+      |           ^^
+  223 |     // Since motion doesn't have timeline in this version, we'll use CSS-based entrance
+  224 |   }, []);
+  225 |
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./src/components/ui/galaxy-interactive-hero-section.tsx
+    ./src/app/page.tsx 
+[browser] ./src/components/ui/galaxy-interactive-hero-section.tsx:222:11
+Error: the name `tl` is defined multiple times
+  220 |     if (prefersReducedMotion) return;
+  221 |
+> 222 |     const tl = motion.timeline ? motion.timeline({ delay: 0.2 }) : null;
+      |           ^^
+  223 |     // Since motion doesn't have timeline in this version, we'll use CSS-based entrance
+  224 |   }, []);
+  225 |
+
+Ecmascript file had an error
+
+Import trace:
+  Server Component:
+    ./src/components/ui/galaxy-interactive-hero-section.tsx
+    ./src/app/page.tsx 
+✓ Compiled in 85ms
+ GET / 200 in 1010ms (next.js: 194ms, application-code: 816ms)
+[browser] Uncaught Error: Invalid hook call. Hooks can only be called inside of the body of a function component. This could happen for one of the following reasons:
+1. You might have mismatching versions of React and the renderer (such as React DOM)
+2. You might be breaking the Rules of Hooks
+3. You might have more than one copy of React in the same app
+See https://react.dev/link/invalid-hook-call for tips about how to debug and fix this problem.
+    at HeroContent.useEffect (src/components/ui/galaxy-interactive-hero-section.tsx:209:50)
+    at HeroSection (src/components/ui/galaxy-interactive-hero-section.tsx:295:7)
+    at Home (src\app\page.tsx:24:7)
+  207 |     if (prefersReduced) return;
+  208 |
+> 209 |     const prefersReducedMotion = useReducedMotion();
+      |                                                  ^
+  210 |     if (prefersReducedMotion) return;
+  211 |   }, []);
+  212 |
+⚠ Fast Refresh had to perform a full reload due to a runtime error.
+✓ Compiled in 60ms
+ GET / 200 in 248ms (next.js: 13ms, application-code: 234ms)
+[browser] updating from  115 to  122
+[?25h
