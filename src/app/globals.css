@@ -1,28 +1,36 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-void: #06060a;
-  --color-ink: #0a0a0f;
-  --color-surface: #0f0f13;
-  --color-surface-2: #12121a;
+  /* NEURALQORE Luxury Editorial Brand Palette */
+  --color-void: #061322;
+  --color-ink: #08192c;
+  --color-surface: #0b2239;
+  --color-surface-2: #12314f;
+  --color-editorial-light: #f4f7fa;
+  --color-editorial-border: #dce4ec;
 
-  /* IGNIS palette */
-  --color-ignis-primary: #1E8C68;
-  --color-ignis-secondary: #5CF2B0;
-  --color-ignis-tertiary: #E8C15A;
-  --color-ignis-neutral: #DCE9E2;
-  --color-ignis-text-secondary: #7A9A91;
-  --color-ignis-dark: #0A1817;
-  --color-ignis-border: #16302C;
+  /* Core Brand Tokens */
+  --color-nq-navy-950: #061322;
+  --color-nq-navy-900: #0b2239;
+  --color-nq-navy-800: #12314f;
+  --color-nq-navy-700: #1a4269;
 
-  /* Existing preserved */
-  --color-cream: #DCE9E2;
-  --color-frost: #DCE9E2;
-  --color-muted: #7A9A91;
-  --color-border-subtle: rgba(92, 242, 176, 0.08);
-  --color-border-hairline: rgba(92, 242, 176, 0.1);
-  --color-gold: #E8C15A;
-  --color-gold-dim: #1E8C68;
+  --color-nq-teal-700: #0b697c;
+  --color-nq-teal-600: #0e849a;
+  --color-nq-teal-500: #14a3ba;
+  --color-nq-teal-400: #22c7d6;
+  --color-nq-ice-100: #e8f0f4;
+
+  /* Editorial & Metallic Semantic Tokens */
+  --color-cream: #e8f0f4;
+  --color-frost: #dcebf2;
+  --color-platinum: #b8c5d0;
+  --color-champagne: #c6a76a;
+  --color-muted: #b8c5d0;
+  --color-border-subtle: rgba(184, 197, 208, 0.14);
+  --color-border-hairline: rgba(198, 167, 106, 0.24);
+  --color-gold: #c6a76a;
+  --color-gold-dim: #0e849a;
 
   --font-display: "Fraunces", ui-serif, Georgia, "Times New Roman", serif;
   --font-body: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
@@ -35,23 +43,6 @@ html {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Subtle technology grain texture overlay */
-body::before {
-  content: "";
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 9999;
-  opacity: 0.018;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
-  background-size: 256px 256px;
-  transform: translateZ(0);
-  will-change: transform;
-}
-
 body {
   background-color: var(--color-void);
   color: var(--color-cream);
@@ -60,44 +51,692 @@ body {
 }
 
 ::selection {
-  background: rgba(30, 140, 104, 0.15);
-  color: var(--color-cream);
+  background: rgba(14, 132, 154, 0.3);
+  color: #ffffff;
 }
 
-/* Thin border utility */
+/* Thin architectural rule */
 .border-hairline {
-  border-color: rgba(92, 242, 176, 0.06);
+  border-color: rgba(184, 197, 208, 0.14);
 }
 
-/* IGNIS Glass system */
-.ignis-glass {
-  background: rgba(10, 24, 23, 0.5);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 0.8px solid rgba(92, 242, 176, 0.1);
+/* ==========================================================================
+   NEURALQORE SURFACE SYSTEM
+   Lives in @layer components so per-card Tailwind accents written in markup
+   (border-t-2 border-t-[#22C7D6], selected-tab border-[#22C7D6], …) take
+   effect — previously these unlayered rules silently overrode them.
+   Palette only: #061322 · #0B2239 · #12314F · #0E849A · #22C7D6 (+ existing
+   champagne #C6A76A and platinum #B8C5D0 accents).
+   ========================================================================== */
+@layer components {
+  /* Primary dark surface — editorial panels, capability & feature cards.
+     Depth comes from three quiet layers: a top sheen, a faint teal corner
+     light, and a deep navy body; plus a precision inner top edge. */
+  .nq-luxury-card {
+    background:
+      linear-gradient(180deg, rgba(232, 240, 244, 0.035) 0%, rgba(232, 240, 244, 0) 34%),
+      radial-gradient(120% 85% at 0% 0%, rgba(14, 132, 154, 0.11) 0%, rgba(14, 132, 154, 0) 58%),
+      linear-gradient(165deg, rgba(18, 49, 79, 0.5) 0%, rgba(11, 34, 57, 0.66) 42%, rgba(6, 19, 34, 0.95) 100%);
+    border: 1px solid rgba(184, 197, 208, 0.13);
+    box-shadow:
+      inset 0 1px 0 rgba(232, 240, 244, 0.06),
+      0 1px 0 rgba(0, 0, 0, 0.35),
+      0 26px 50px -34px rgba(0, 0, 0, 0.75);
+    transition:
+      border-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 0.35s ease,
+      box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .nq-luxury-card:hover {
+    border-color: rgba(198, 167, 106, 0.32);
+  }
+
+  /* Secondary surface — module, capability-list and product-feature boxes.
+     Flatter than the primary card (no corner light) so grids of these read
+     as a calmer tier beneath the editorial panels. */
+  .nq-glass,
+  .ignis-glass {
+    background:
+      linear-gradient(180deg, rgba(232, 240, 244, 0.03) 0%, rgba(232, 240, 244, 0) 40%),
+      linear-gradient(170deg, rgba(11, 34, 57, 0.78) 0%, rgba(6, 19, 34, 0.94) 100%);
+    border: 1px solid rgba(184, 197, 208, 0.12);
+    box-shadow:
+      inset 0 1px 0 rgba(232, 240, 244, 0.05),
+      0 22px 44px -32px rgba(0, 0, 0, 0.7);
+    transition:
+      border-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 0.35s ease,
+      box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .nq-glass:hover {
+    border-color: rgba(34, 199, 214, 0.26);
+  }
+
+  .nq-glass-subtle,
+  .ignis-glass-subtle {
+    background: rgba(11, 34, 57, 0.45);
+    border: 1px solid rgba(184, 197, 208, 0.12);
+    box-shadow: inset 0 1px 0 rgba(232, 240, 244, 0.04);
+  }
+
+  /* Light editorial surface — paper cards on the #F4F7FA bands. A barely-there
+     vertical tint and a two-step shadow give it physical weight. */
+  .nq-paper-card {
+    background: linear-gradient(180deg, #ffffff 0%, #fbfcfd 100%);
+    border: 1px solid rgba(6, 19, 34, 0.08);
+    box-shadow:
+      inset 0 1px 0 #ffffff,
+      0 1px 2px rgba(6, 19, 34, 0.05),
+      0 18px 40px -28px rgba(6, 19, 34, 0.16);
+    transition:
+      border-color 0.3s ease,
+      box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .nq-paper-card:hover {
+    border-color: rgba(14, 132, 154, 0.32);
+    box-shadow:
+      inset 0 1px 0 #ffffff,
+      0 1px 2px rgba(6, 19, 34, 0.05),
+      0 26px 52px -30px rgba(6, 19, 34, 0.22);
+  }
+
+  /* ------------------------------------------------------------------------
+     GLASS TIERS (progressive enhancement)
+     The opaque surfaces above are the fallback. Where backdrop-filter is
+     supported, primary and secondary surfaces become dark navy glass: a
+     translucent body that lets section light and imagery through, a cool
+     specular sheen along the top, a faint teal reflection in one corner and
+     a precise inner edge. Blur is deliberately moderate and is never stacked
+     inside another blurred surface.
+       Tier A  .nq-luxury-card   primary cards & panels   blur 14px
+       Tier B  .nq-glass         secondary module boxes   blur 8px
+       Tier M  .nq-glass-media   panels floating on imagery  blur 18px
+     ------------------------------------------------------------------------ */
+  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .nq-luxury-card {
+      background:
+        linear-gradient(180deg, rgba(232, 240, 244, 0.075) 0%, rgba(232, 240, 244, 0.018) 18%, rgba(232, 240, 244, 0) 42%),
+        radial-gradient(120% 85% at 0% 0%, rgba(34, 199, 214, 0.1) 0%, rgba(34, 199, 214, 0) 56%),
+        linear-gradient(160deg, rgba(18, 49, 79, 0.5) 0%, rgba(11, 34, 57, 0.5) 45%, rgba(6, 19, 34, 0.66) 100%);
+      -webkit-backdrop-filter: blur(14px) saturate(140%);
+      backdrop-filter: blur(14px) saturate(140%);
+      border-color: rgba(184, 197, 208, 0.15);
+      box-shadow:
+        inset 0 1px 0 rgba(232, 240, 244, 0.1),
+        inset 1px 0 0 rgba(232, 240, 244, 0.025),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.28),
+        0 1px 0 rgba(0, 0, 0, 0.3),
+        0 28px 56px -34px rgba(0, 0, 0, 0.8);
+    }
+
+    .nq-glass,
+    .ignis-glass {
+      background:
+        linear-gradient(180deg, rgba(232, 240, 244, 0.055) 0%, rgba(232, 240, 244, 0) 36%),
+        linear-gradient(170deg, rgba(11, 34, 57, 0.6) 0%, rgba(6, 19, 34, 0.72) 100%);
+      -webkit-backdrop-filter: blur(8px) saturate(125%);
+      backdrop-filter: blur(8px) saturate(125%);
+      box-shadow:
+        inset 0 1px 0 rgba(232, 240, 244, 0.08),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.25),
+        0 22px 44px -32px rgba(0, 0, 0, 0.72);
+    }
+
+    /* Floating on photography/backdrops: stronger frost so text stays crisp
+       while the image glows through (the reference's key quality). */
+    .nq-glass-media {
+      background:
+        linear-gradient(180deg, rgba(232, 240, 244, 0.09) 0%, rgba(232, 240, 244, 0.02) 30%, rgba(232, 240, 244, 0) 55%),
+        linear-gradient(165deg, rgba(11, 34, 57, 0.52) 0%, rgba(6, 19, 34, 0.62) 100%);
+      -webkit-backdrop-filter: blur(18px) saturate(150%);
+      backdrop-filter: blur(18px) saturate(150%);
+    }
+
+    /* Never stack blur: a glass surface inside another glass surface becomes
+       a translucent pane (keeps one blur layer per stack for GPU cost). */
+    :is(.nq-luxury-card, .nq-glass) :is(.nq-luxury-card, .nq-glass):not(.nq-glass-media) {
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+
+    /* Phones: lighter blur and a little more opacity for performance and
+       readability on small, bright screens. */
+    @media (max-width: 767px) {
+      .nq-luxury-card {
+        -webkit-backdrop-filter: blur(8px) saturate(130%);
+        backdrop-filter: blur(8px) saturate(130%);
+        background-color: rgba(6, 19, 34, 0.18);
+      }
+      .nq-glass,
+      .ignis-glass {
+        -webkit-backdrop-filter: blur(5px);
+        backdrop-filter: blur(5px);
+        background-color: rgba(6, 19, 34, 0.15);
+      }
+      .nq-glass-media {
+        -webkit-backdrop-filter: blur(12px) saturate(140%);
+        backdrop-filter: blur(12px) saturate(140%);
+      }
+    }
+  }
+
+  /* Inset information well — panels nested inside a card (challenges,
+     deliverables, story steps). Recessed rather than raised, so nested
+     content separates from its parent without another floating box. */
+  .nq-inset {
+    box-shadow:
+      inset 0 1px 0 rgba(0, 0, 0, 0.28),
+      inset 0 -1px 0 rgba(232, 240, 244, 0.03),
+      inset 0 18px 30px -26px rgba(0, 0, 0, 0.55);
+  }
 }
 
-.ignis-glass-subtle {
-  background: rgba(10, 24, 23, 0.3);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
-  border: 0.8px solid rgba(92, 242, 176, 0.06);
+/* Subtle architectural grid background (kept ultra-faint for atmospheric framing only) */
+.nq-grid-bg {
+  background-image: linear-gradient(to right, rgba(184, 197, 208, 0.028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(184, 197, 208, 0.028) 1px, transparent 1px);
+  background-size: 64px 64px;
 }
 
-/* Gradient border shell */
-.ignis-gradient-shell {
+/* Quiet Champagne Hairline Divider */
+.nq-champagne-rule {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(198, 167, 106, 0.38) 35%,
+    rgba(184, 197, 208, 0.25) 68%,
+    transparent 100%
+  );
+}
+
+/* Restrained Button Treatment
+   Tailwind v4 hover utilities (hover:-translate-y-0.5) drive the individual
+   `translate` property, so it is listed here alongside `transform` — otherwise
+   the hover lift snaps instead of easing. */
+.nq-btn-luxury {
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    translate 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    scale 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    opacity 0.25s ease,
+    box-shadow 0.3s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nq-luxury-card,
+  .nq-paper-card,
+  .nq-btn-luxury {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+/* ==========================================================================
+   NEURALQORE MOTION SYSTEM
+   One motion language for every route. Static (no-motion) rendering is the
+   source of truth: nothing below changes layout, colour, type or dimensions.
+   Every effect is gated behind prefers-reduced-motion: no-preference.
+
+   Authoring API (server-component friendly, attributes only):
+     data-reveal            fade + rise when scrolled into view
+     data-reveal="fade"     opacity only
+     data-reveal="mask"     heading curtain reveal (adapted from 21st.dev
+                            "Text Reveal (Mask)" — expo-out, top-down unmask)
+     data-reveal="image"    aperture clip reveal + image settle
+     data-reveal-stagger    reveals direct children in sequence
+     .nq-intro / .nq-intro-line / .nq-intro-mask / .nq-intro-fade
+                            load-time hero choreography (pure CSS, no JS wait)
+     .nq-lift               restrained hover elevation for cards
+   Timing: --nq-delay (any element), --nq-step (stagger interval).
+   ========================================================================== */
+
+:root {
+  --nq-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --nq-ease-expo: cubic-bezier(0.19, 1, 0.22, 1);
+  --nq-ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
+  --nq-dur-micro: 0.2s;
+  --nq-dur-hover: 0.4s;
+  --nq-dur-section: 0.8s;
+  --nq-dur-image: 1.1s;
+}
+
+@keyframes nq-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes nq-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Masked line rise: translate and bottom inset move together so the line
+   appears to emerge from behind a fixed horizon (21st.dev MaskedTextReveal
+   behaviour, achieved without splitting text into extra DOM). */
+@keyframes nq-line {
+  from {
+    transform: translate3d(0, 105%, 0);
+    clip-path: inset(-0.3em -0.3em 100% -0.3em);
+  }
+  to {
+    transform: none;
+    clip-path: inset(-0.3em -0.3em -0.3em -0.3em);
+  }
+}
+
+/* Multi-line heading curtain: unmasks top-down while settling upward. */
+@keyframes nq-mask {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 0.35em, 0);
+    clip-path: inset(0 -0.3em 100% -0.3em);
+  }
+  35% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(-0.3em -0.3em -0.3em -0.3em);
+  }
+}
+
+@keyframes nq-aperture {
+  from {
+    opacity: 0;
+    clip-path: inset(7% 5% 7% 5%);
+  }
+  40% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes nq-settle {
+  from {
+    transform: scale(1.09);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes nq-media-settle {
+  from {
+    opacity: 0.35;
+    transform: scale(1.045);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes nq-bar {
+  from {
+    opacity: 0;
+    transform: scaleY(0.12);
+  }
+}
+
+@keyframes nq-rule {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes nq-appear {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -4px, 0);
+  }
+}
+
+@keyframes nq-reveal-failsafe {
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* ---------- Load-time hero choreography (runs on first paint) ---------- */
+  .nq-intro {
+    animation: nq-rise 0.9s var(--nq-ease) var(--nq-delay, 0s) backwards;
+  }
+  .nq-intro-fade {
+    animation: nq-fade 1.1s ease var(--nq-delay, 0s) backwards;
+  }
+  .nq-intro-line {
+    animation: nq-line 1.05s var(--nq-ease-expo) var(--nq-delay, 0s) backwards;
+  }
+  .nq-intro-mask {
+    animation: nq-mask 1.1s var(--nq-ease-expo) var(--nq-delay, 0s) backwards;
+  }
+  .nq-intro-image {
+    animation: nq-aperture 1.25s var(--nq-ease-expo) var(--nq-delay, 0s) backwards;
+  }
+  .nq-intro-image img {
+    animation: nq-settle 1.8s var(--nq-ease) var(--nq-delay, 0s) backwards;
+  }
+  /* Slow cinematic settle for full-bleed hero media (transform only; the
+     element's own `scale` crop is untouched and identical at rest). */
+  .nq-intro-settle {
+    animation: nq-media-settle 2.6s var(--nq-ease) backwards;
+  }
+
+  /* Hero exit: content drifts up and softens as the hero scrolls away.
+     Scroll-driven (no JS); identical to static when at rest. */
+  @supports (animation-timeline: view()) {
+    .nq-hero-exit {
+      animation: nq-hero-exit linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 85%;
+    }
+  }
+
+  /* ---------- Scroll reveals (states toggled by MotionObserver) ---------- */
+  @media (scripting: enabled) {
+    [data-reveal]:not([data-revealed]),
+    [data-reveal-stagger]:not([data-revealed]) > * {
+      opacity: 0;
+    }
+    /* Failsafe: if the observer never boots, content still appears. */
+    html:not(.nq-motion-ready) [data-reveal]:not([data-revealed]),
+    html:not(.nq-motion-ready) [data-reveal-stagger]:not([data-revealed]) > * {
+      animation: nq-reveal-failsafe 0.6s ease 2.5s forwards;
+    }
+  }
+
+  [data-reveal][data-revealed] {
+    animation: nq-rise var(--nq-dur-section) var(--nq-ease) var(--nq-delay, 0s) backwards;
+  }
+  [data-reveal="fade"][data-revealed] {
+    animation: nq-fade 0.9s ease var(--nq-delay, 0s) backwards;
+  }
+  [data-reveal="mask"][data-revealed] {
+    animation: nq-mask 1.05s var(--nq-ease-expo) var(--nq-delay, 0s) backwards;
+  }
+  [data-reveal="image"][data-revealed] {
+    animation: nq-aperture var(--nq-dur-image) var(--nq-ease-expo) var(--nq-delay, 0s) backwards;
+  }
+  /* Same duration as the aperture so a scaled image can never spill past an
+     un-clipped (non overflow-hidden) container once the clip is released. */
+  [data-reveal="image"][data-revealed] img {
+    animation: nq-settle var(--nq-dur-image) var(--nq-ease-expo) var(--nq-delay, 0s) backwards;
+  }
+
+  [data-reveal-stagger][data-revealed] > * {
+    animation: nq-rise 0.75s var(--nq-ease)
+      calc(var(--nq-delay, 0s) + var(--nq-i, 0) * var(--nq-step, 70ms)) backwards;
+  }
+
+  /* Signal bars grow from their baseline once (hero: on load; elsewhere:
+     when the surrounding block is revealed). Final state = static design. */
+  .nq-intro-bars > *,
+  [data-revealed] .nq-bars > * {
+    transform-origin: 50% 100%;
+    animation: nq-bar 0.9s var(--nq-ease-expo)
+      calc(var(--nq-delay, 0.35s) + var(--nq-i, 0) * 35ms) backwards;
+  }
+
+  /* Mobile navigation drawer: link groups settle in sequence on open. */
+  .nq-drawer-stagger > * {
+    animation: nq-rise 0.55s var(--nq-ease) backwards;
+  }
+  .nq-drawer-stagger > :nth-child(1) { animation-delay: 0.06s; }
+  .nq-drawer-stagger > :nth-child(2) { animation-delay: 0.11s; }
+  .nq-drawer-stagger > :nth-child(3) { animation-delay: 0.16s; }
+  .nq-drawer-stagger > :nth-child(4) { animation-delay: 0.21s; }
+
+  /* Conditionally mounted feedback (form validation, status notices). */
+  .nq-appear {
+    animation: nq-appear 0.4s var(--nq-ease) backwards;
+  }
+
+  /* Eyebrow hairlines draw in from the left as their block is revealed. */
+  [data-reveal][data-revealed] span[class~="h-px"],
+  [data-reveal-stagger][data-revealed] > * span[class~="h-px"],
+  .nq-intro span[class~="h-px"] {
+    transform-origin: 0 50%;
+    animation: nq-rule 0.9s var(--nq-ease) calc(var(--nq-delay, 0s) + 0.18s) backwards;
+  }
+
+  /* ---------- Card hover elevation (pointer devices only) ---------- */
+  @media (hover: hover) {
+    /* Edge trace (adapted from 21st.dev "Border Beam" / "Border Trail"):
+       a single champagne→teal light sweeps the card's hairline once on
+       hover, instead of looping forever. Drawn just inside the border so
+       overflow-hidden image cards show it too. */
+    .nq-lift::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      padding: 1px;
+      border-radius: inherit;
+      pointer-events: none;
+      background: linear-gradient(
+          115deg,
+          transparent 0%,
+          transparent 36%,
+          rgba(198, 167, 106, 0.75) 47%,
+          rgba(34, 199, 214, 0.6) 55%,
+          transparent 66%,
+          transparent 100%
+        )
+        100% 0 / 300% 100% no-repeat;
+      -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0;
+      transition:
+        opacity 0.35s ease,
+        background-position 1.25s var(--nq-ease);
+    }
+    .nq-lift:hover::before {
+      opacity: 1;
+      background-position: 0% 0;
+    }
+
+    /* Button sheen (adapted from 21st.dev "Shining Button"): one soft pass of
+       light on hover, painted above the button fill and below its label. */
+    .nq-btn-luxury::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: linear-gradient(
+        105deg,
+        transparent 30%,
+        rgba(255, 255, 255, 0.16) 50%,
+        transparent 70%
+      );
+      transform: translateX(-110%);
+    }
+    .nq-btn-luxury:hover::after {
+      transform: translateX(110%);
+      transition: transform 0.9s var(--nq-ease);
+    }
+
+    /* Content response inside interactive cards and links. */
+    .nq-icon-tile {
+      transition:
+        border-color 0.35s ease,
+        background-color 0.35s ease,
+        box-shadow 0.4s var(--nq-ease),
+        translate 0.4s var(--nq-ease);
+    }
+    .nq-lift:hover .nq-icon-tile,
+    .group:hover .nq-icon-tile {
+      border-color: rgba(34, 199, 214, 0.55);
+      background-color: rgba(14, 132, 154, 0.16);
+      box-shadow: 0 10px 20px -14px rgba(14, 132, 154, 0.55);
+      translate: 0 -2px;
+    }
+    a svg.lucide-arrow-up-right,
+    a svg.lucide-arrow-right,
+    .group svg.lucide-arrow-up-right {
+      transition:
+        translate 0.3s var(--nq-ease),
+        color 0.25s ease,
+        rotate 0.3s var(--nq-ease);
+    }
+    a:hover > svg.lucide-arrow-up-right,
+    .group:hover svg.lucide-arrow-up-right {
+      translate: 2px -2px;
+    }
+    a:hover > svg.lucide-arrow-right {
+      translate: 3px 0;
+    }
+
+    .nq-lift {
+      transition:
+        border-color 0.35s var(--nq-ease),
+        background-color 0.35s ease,
+        box-shadow 0.45s var(--nq-ease),
+        translate var(--nq-dur-hover) var(--nq-ease);
+    }
+    .nq-lift:hover {
+      translate: 0 -4px;
+    }
+    /* Glass on hover: the pane brightens slightly (inset veil), its top
+       highlight sharpens and it casts a deeper, softer shadow. */
+    .nq-luxury-card.nq-lift:hover,
+    .nq-glass.nq-lift:hover {
+      box-shadow:
+        inset 0 0 0 100vmax rgba(232, 240, 244, 0.022),
+        inset 0 1px 0 rgba(232, 240, 244, 0.16),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.28),
+        0 1px 0 rgba(0, 0, 0, 0.3),
+        0 34px 64px -34px rgba(0, 0, 0, 0.85);
+    }
+
+    /* Directional arrow nudge inside existing CTAs (icon only, button unchanged) */
+    .nq-btn-luxury > svg:last-child,
+    .nq-arrow-link > svg:last-child {
+      transition: translate 0.3s var(--nq-ease);
+    }
+    .nq-btn-luxury:hover > svg:last-child {
+      translate: 3px 0;
+    }
+  }
+
+  .nq-btn-luxury:active {
+    scale: 0.985;
+  }
+
+  /* ---------- Smooth image hover (existing group-hover:scale) ---------- */
+  .group img {
+    transition-timing-function: var(--nq-ease);
+  }
+}
+
+@keyframes nq-hero-exit {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0.25;
+    transform: translate3d(0, -48px, 0);
+  }
+}
+
+/* ---------- Route transitions (React <ViewTransition> in app/template) ---------- */
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-old(.nq-page) {
+  animation: 180ms var(--nq-ease-inout) both nq-page-out;
+}
+
+::view-transition-new(.nq-page) {
+  animation: 420ms var(--nq-ease) 120ms both nq-page-in;
+}
+
+@keyframes nq-page-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes nq-page-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}
+
+/* Positioning context for the hover edge trace and button sheen. Applied
+   only to interactive cards/buttons; verified not to re-anchor any absolutely
+   positioned descendants. */
+.nq-lift {
   position: relative;
 }
-.ignis-gradient-shell::before {
-  content: "";
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  padding: 1px;
-  background: radial-gradient(120% 105% at 13% 80%, rgba(5, 13, 12, 0.96) 0%, rgba(5, 13, 12, 0.78) 36%, rgba(5, 13, 12, 0.4) 60%, rgba(0, 0, 0, 0) 86%),
-    linear-gradient(rgba(5, 13, 12, 0.82) 0%, rgba(5, 13, 12, 0.3) 10%, rgba(0, 0, 0, 0) 18%);
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
+.nq-btn-luxury {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+/* Typographic refinement: balanced multi-line display headings and
+   orphan-free paragraphs and card titles. Sizes, fonts and spacing
+   unchanged. Card titles (h3) use "pretty", not "balance": balancing split
+   hyphenated compounds ("In-/Person", "End-to-/End") in narrow cards. */
+@layer base {
+  h1,
+  h2 {
+    text-wrap: balance;
+  }
+  h3,
+  p,
+  li,
+  figcaption {
+    text-wrap: pretty;
+  }
+}
+
+/* Clear keyboard focus for links/controls that lack their own focus style.
+   Layered so any component-level focus-visible utility still wins. */
+@layer base {
+  a:focus-visible,
+  button:focus-visible,
+  [role="tab"]:focus-visible {
+    outline: 2px solid #22c7d6;
+    outline-offset: 3px;
+  }
 }

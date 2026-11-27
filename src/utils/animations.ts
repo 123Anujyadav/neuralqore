@@ -1,17 +1,17 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, type RefObject } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
 export function useScrollReveal(
-  ref: any,
+  ref: RefObject<HTMLElement | null>,
   opts: { y?: number; duration?: number; delay?: number; stagger?: number; start?: string } = {}
 ) {
   useEffect(() => {
-    const el = ref?.current || ref;
+    const el = ref?.current;
     if (!el) return;
 
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -38,16 +38,17 @@ export function useScrollReveal(
     }, el);
 
     return () => ctx.revert();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ref]);
 }
 
 export function useStaggerReveal(
-  parentRef: any,
+  parentRef: RefObject<HTMLElement | null>,
   childSelector: string,
   opts: { y?: number; duration?: number; stagger?: number; start?: string } = {}
 ) {
   useEffect(() => {
-    const parent = parentRef?.current || parentRef;
+    const parent = parentRef?.current;
     if (!parent) return;
 
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -65,8 +66,8 @@ export function useStaggerReveal(
 
     let items: NodeListOf<Element> | null = null;
     try {
-      items = parent.querySelectorAll?.(selector);
-    } catch (e) {
+      items = parent.querySelectorAll?.(selector) ?? null;
+    } catch {
       return;
     }
     if (!items || !items.length) return;
@@ -89,5 +90,6 @@ export function useStaggerReveal(
     }, parent);
 
     return () => ctx.revert();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [parentRef]);
 }

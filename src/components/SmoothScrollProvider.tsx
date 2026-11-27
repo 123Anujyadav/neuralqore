@@ -1,16 +1,19 @@
 "use client";
 
 import { createContext, useContext, useEffect, useRef, ReactNode } from "react";
+import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { MotionConfig } from "motion/react";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const LenisContext = createContext<Lenis | null>(null);
+const LenisContext = createContext<(() => Lenis | null) | null>(null);
 
 export function SmoothScrollProvider({ children }: { children: ReactNode }) {
   const lenisRef = useRef<Lenis | null>(null);
+  const pathname = usePathname();
 
   useEffect(() => {
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -24,8 +27,6 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
     });
 
     lenisRef.current = lenis;
-
-    // Sync Lenis scroll events with GSAP ScrollTrigger
     lenis.on("scroll", ScrollTrigger.update);
 
     let rafId: number;
@@ -43,9 +44,29 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  return <LenisContext.Provider value={lenisRef.current}>{children}</LenisContext.Provider>;
+  // Reset scroll position and refresh ScrollTrigger on App Router route changes
+  useEffect(() => {
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(0, { immediate: true });
+    } else {
+      window.scrollTo(0, 0);
+    }
+    const timer = setTimeout(() => {
+      ScrollTrigger.refresh();
+    }, 80);
+    return () => clearTimeout(timer);
+  }, [pathname]);
+
+  return (
+    <LenisContext.Provider value={() => lenisRef.current}>
+      {/* Every Motion-driven interaction (accordions, tab panels, menus) honours
+          the OS reduced-motion setting: transforms are dropped, fades stay. */}
+      <MotionConfig reducedMotion="user">{children}</MotionConfig>
+    </LenisContext.Provider>
+  );
 }
 
 export function useLenis() {
-  return useContext(LenisContext);
+  const getLenis = useContext(LenisContext);
+  return getLenis ? getLenis() : null;
 }

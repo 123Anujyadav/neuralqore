@@ -1,15 +1,19 @@
 "use client";
 
-import { useState, useEffect, useRef, Component, ErrorInfo, ReactNode } from "react";
+import { useState, useEffect, useSyncExternalStore, Component, ComponentType, ErrorInfo, ReactNode } from "react";
 import AbstractVisual from "./AbstractVisual";
 
-function hasWebGL(): boolean {
+const emptySubscribe = () => () => {};
+
+function getHeroSplineCapable(): boolean {
   if (typeof window === "undefined" || typeof document === "undefined") return false;
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const mobile = window.innerWidth < 768 || window.matchMedia("(max-width: 767px)").matches;
+  if (reduced || mobile) return false;
   try {
     const canvas = document.createElement("canvas");
-    const gl = canvas.getContext("webgl") || canvas.getContext("experimental-webgl");
-    return !!gl;
-  } catch (e) {
+    return !!(canvas.getContext("webgl") || canvas.getContext("experimental-webgl"));
+  } catch {
     return false;
   }
 }
@@ -22,11 +26,11 @@ class SplineErrorBoundary extends Component<{ children: ReactNode; onError: () =
   static getDerivedStateFromError() {
     return { hasError: true };
   }
-  componentDidCatch(error: Error, info: ErrorInfo) {
+  componentDidCatch(error: Error, _info: ErrorInfo) {
     console.error("Spline component error caught by boundary:", error);
     this.props.onError();
   }
-  componentDidUpdate(prevProps: any) {
+  componentDidUpdate(prevProps: { children: ReactNode }) {
     if (prevProps.children !== this.props.children && this.state.hasError) {
       this.setState({ hasError: false });
     }
@@ -37,61 +41,45 @@ class SplineErrorBoundary extends Component<{ children: ReactNode; onError: () =
   }
 }
 
+type SplineProps = {
+  scene: string;
+  onLoad?: () => void;
+  onError?: () => void;
+};
+
 export default function HeroSplineVisual() {
-  const [splineReady, setSplineReady] = useState(false);
   const [splineFailed, setSplineFailed] = useState(false);
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
-  const [webGLAvailable, setWebGLAvailable] = useState(false);
-  const [attempted, setAttempted] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
-  const [SplineComponent, setSplineComponent] = useState<any>(null);
-  const initRef = useRef(false);
+  const [SplineComponent, setSplineComponent] = useState<ComponentType<SplineProps> | null>(null);
+  const capable = useSyncExternalStore(emptySubscribe, getHeroSplineCapable, () => false);
 
   useEffect(() => {
-    if (typeof window === "undefined") return;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const mobile = window.innerWidth < 768 || window.matchMedia("(max-width: 767px)").matches;
-    setIsMobile(mobile);
-    const available = hasWebGL();
-    setWebGLAvailable(available);
-
-    if (reduced || mobile || !available) {
-      setSplineFailed(true);
-      setAttempted(true);
-      initRef.current = true;
-    }
-  }, []);
-
-  useEffect(() => {
-    if (initRef.current) return;
-    const reduced = typeof window !== "undefined" ? window.matchMedia("(prefers-reduced-motion: reduce)").matches : false;
-    if (attempted || !webGLAvailable || reduced || isMobile || splineReady || splineFailed) return;
-    initRef.current = true;
-    setAttempted(true);
-
+    if (!capable || splineFailed || SplineComponent) return;
+    let active = true;
     const timer = setTimeout(() => {
       import("@splinetool/react-spline")
         .then((mod) => {
-          const Component = (mod as any).default || (mod as any).Spline || mod;
-          if (Component && typeof Component === "function") {
-            setSplineComponent(() => Component);
-            setSplineReady(true);
+          if (!active) return;
+          const Loaded = (mod.default ?? mod) as unknown as ComponentType<SplineProps>;
+          if (typeof Loaded === "function") {
+            setSplineComponent(() => Loaded);
           } else {
             setSplineFailed(true);
           }
         })
         .catch((e) => {
           console.error("Spline import failed:", e);
-          setSplineFailed(true);
+          if (active) setSplineFailed(true);
         });
     }, 150);
-    return () => clearTimeout(timer);
-  }, [attempted, webGLAvailable, isMobile, splineReady, splineFailed]);
+    return () => {
+      active = false;
+      clearTimeout(timer);
+    };
+  }, [capable, splineFailed, SplineComponent]);
 
   useEffect(() => {
-    if (typeof window === "undefined") return;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced || !webGLAvailable || splineFailed || isMobile) return;
+    if (!capable || splineFailed) return;
     const handleMove = (e: MouseEvent) => {
       const centerX = window.innerWidth / 2;
       const centerY = window.innerHeight / 2;
@@ -101,14 +89,9 @@ export default function HeroSplineVisual() {
     };
     window.addEventListener("mousemove", handleMove, { passive: true });
     return () => window.removeEventListener("mousemove", handleMove);
-  }, [webGLAvailable, splineFailed, isMobile]);
+  }, [capable, splineFailed]);
 
-  const reduced = typeof window !== "undefined" ? window.matchMedia("(prefers-reduced-motion: reduce)").matches : false;
-  if (reduced || isMobile || !webGLAvailable || splineFailed) {
-    return <AbstractVisual />;
-  }
-
-  if (!splineReady || !SplineComponent) {
+  if (!capable || splineFailed || !SplineComponent) {
     return <AbstractVisual />;
   }
 
@@ -118,7 +101,7 @@ export default function HeroSplineVisual() {
         <div
           className="w-full h-full transition-transform duration-700 ease-out"
           style={{
-            transform: `translate(${ -mousePos.x }px, ${ -mousePos.y }px) scale(1.02)`,
+            transform: `translate(${-mousePos.x}px, ${-mousePos.y}px) scale(1.02)`,
           }}
         >
           <SplineComponent
@@ -132,7 +115,7 @@ export default function HeroSplineVisual() {
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            "linear-gradient(to right, rgba(6,6,10,0.92) 0%, transparent 30%, transparent 65%, rgba(6,6,10,0.92) 100%), linear-gradient(to bottom, rgba(6,6,10,0.5) 0%, transparent 50%, rgba(6,6,10,0.7) 100%)",
+            "linear-gradient(to right, rgba(6,19,34,0.92) 0%, transparent 30%, transparent 65%, rgba(6,19,34,0.92) 100%), linear-gradient(to bottom, rgba(6,19,34,0.5) 0%, transparent 50%, rgba(6,19,34,0.7) 100%)",
         }}
       />
     </div>

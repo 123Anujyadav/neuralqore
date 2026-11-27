@@ -1,138 +1,82 @@
-"use client";
-
-import { useEffect, useRef } from "react";
+import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { COMPANY } from "@/data/company";
 
-gsap.registerPlugin(ScrollTrigger);
-
+/**
+ * Consultation CTA. Entrance is handled by the shared motion system
+ * (background fades in, content cascades) — replaces a per-component GSAP
+ * ScrollTrigger timeline so this renders as a server component.
+ */
 export default function FinalCTA() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const contentRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const section = sectionRef.current;
-    const content = contentRef.current;
-    if (!section || !content) return;
-
-    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    if (prefersReduced) {
-      gsap.set(content.children, { opacity: 1, y: 0 });
-      return;
-    }
-
-    gsap.set(content.children, { opacity: 0, y: 25 });
-
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: section,
-        start: "top 78%",
-        end: "bottom 20%",
-        once: true,
-      },
-    });
-
-    tl.to(
-      content.children,
-      {
-        opacity: 1,
-        y: 0,
-        duration: 0.75,
-        stagger: 0.1,
-        ease: "power3.out",
-      },
-      0
-    );
-
-    return () => {
-      tl.kill();
-      ScrollTrigger.getAll().forEach((st) => {
-        if (st.vars.trigger === section) st.kill();
-      });
-    };
-  }, []);
-
   return (
     <section
-      ref={sectionRef}
       id="contact"
-      className="relative bg-[#06060a] border-t border-[rgba(92,242,176,0.12)] border-b border-[rgba(92,242,176,0.08)] overflow-hidden min-h-[580px] md:min-h-[640px] lg:min-h-[700px] flex items-center"
+      className="relative bg-[#061322] border-t border-[rgba(34,199,214,0.14)] overflow-hidden min-h-[560px] md:min-h-[620px] flex items-center"
     >
-      {/* ── FULL-BLEED BACKGROUND IMAGE ── */}
-      <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+      <div className="absolute top-0 left-0 right-0 nq-champagne-rule opacity-60 pointer-events-none z-20" />
+
+      <div data-reveal="fade" className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
         <Image
           src="/images/cta-developer-workspace.jpg"
-          alt="Developer & AI Engineering Multi-Monitor Workspace"
+          alt="NEURALQORE Engineering Workspace"
           fill
           sizes="100vw"
-          className="object-cover object-[center_right] lg:object-center select-none opacity-95"
-          style={{
-            filter: "contrast(1.06) brightness(1.02)",
-          }}
+          className="object-cover object-center select-none opacity-48"
           priority={false}
         />
-
-        {/* Layer 1: Left-to-Right Directional Gradient for Text Readability & Right Image Reveal */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#06060a]/92 via-[#06060a]/60 to-transparent sm:from-[#06060a]/90 sm:via-[#06060a]/55 sm:to-transparent lg:from-[#06060a]/88 lg:via-[#06060a]/45 lg:to-transparent" />
-
-        {/* Layer 2: Top and Bottom Seamless Void Blending */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#06060a]/85 via-transparent to-[#06060a]/85" />
-
-        {/* Layer 3: Ambient Emerald / Teal Radial Atmos Light */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#061322] via-[#061322]/85 to-[#0B2239]/55" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#061322]/90 via-transparent to-[#061322]/95" />
         <div
           aria-hidden="true"
           className="absolute inset-0"
           style={{
             background: `
-              radial-gradient(ellipse 65% 55% at 20% 50%, rgba(10,24,23,0.55) 0%, transparent 65%),
-              radial-gradient(ellipse 50% 40% at 75% 35%, rgba(92,242,176,0.14) 0%, transparent 60%),
-              radial-gradient(ellipse 40% 35% at 85% 75%, rgba(30,140,104,0.12) 0%, transparent 60%)
+              radial-gradient(ellipse 68% 58% at 18% 50%, rgba(14,132,154,0.15) 0%, transparent 65%),
+              radial-gradient(ellipse 46% 40% at 84% 38%, rgba(198,167,106,0.06) 0%, transparent 62%)
             `,
           }}
         />
-
-        {/* Top Hairline Light Accent */}
-        <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[rgba(92,242,176,0.35)] to-transparent" />
       </div>
 
-      {/* ── FOREGROUND CONTENT ── */}
-      <div className="relative mx-auto max-w-[1440px] px-6 md:px-10 lg:px-16 py-20 md:py-24 lg:py-32 w-full z-10">
-        <div ref={contentRef} className="w-full max-w-[580px] lg:max-w-[640px] flex flex-col items-start">
-          {/* Eyebrow Tag */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[rgba(6,16,14,0.75)] backdrop-blur-[12px] border border-[rgba(92,242,176,0.2)] shadow-sm mb-5 md:mb-6">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#5CF2B0] animate-pulse" />
-            <span className="text-[10px] md:text-[11px] font-mono tracking-[0.25em] text-[#5CF2B0] uppercase font-medium">
-              Initiation
+      <div className="relative mx-auto max-w-[1440px] px-6 md:px-10 lg:px-16 py-24 md:py-32 w-full z-10">
+        <div data-reveal-stagger="90" className="w-full max-w-[680px] flex flex-col items-start">
+          <div className="inline-flex items-center gap-3 mb-7">
+            <span className="w-7 h-px bg-[#C6A76A]" />
+            <span className="text-[11px] tracking-[0.2em] text-[#C6A76A] uppercase font-medium">
+              Free Consultation &amp; Site Visit
             </span>
           </div>
 
-          {/* Dominant Headline */}
-          <h2 className="text-[clamp(2.6rem,6.5vw,5.2rem)] font-display font-light leading-[0.9] tracking-[-0.035em] text-[#DCE9E2] mb-2 md:mb-3 drop-shadow-[0_2px_14px_rgba(0,0,0,0.85)]">
-            HAVE AN IDEA?
+          <h2 className="text-[clamp(2.5rem,6vw,4.9rem)] font-display font-light leading-[0.96] tracking-[-0.032em] text-[#E8F0F4] mb-5">
+            Let&apos;s take your business{" "}
+            <span className="italic font-normal text-[#C6A76A]">
+              online.
+            </span>
           </h2>
 
-          {/* Secondary Headline */}
-          <h3 className="text-[clamp(2rem,4.8vw,3.6rem)] font-display font-light tracking-[-0.03em] leading-[0.94] text-[#5CF2B0] mb-6 md:mb-7 drop-shadow-[0_2px_16px_rgba(30,140,104,0.35)]">
-            LET&apos;S BUILD IT.
-          </h3>
-
-          {/* Paragraph */}
-          <p className="text-[15px] sm:text-[16px] md:text-[17px] text-[#DCE9E2]/90 leading-relaxed max-w-[480px] mb-8 md:mb-10 drop-shadow-[0_1px_8px_rgba(0,0,0,0.9)]">
-            Tell us what you are building. We will help turn the idea into a
-            production-ready digital product.
+          <p className="text-[15.5px] md:text-[17.5px] text-[#B8C5D0] leading-[1.7] max-w-[560px] mb-8">
+            Tell us what you sell or run — a shop, hotel, clinic, school, or growing team — and we will recommend the right website, app, software, or AI solution.
           </p>
 
-          {/* Subtle Glass CTA Button */}
-          <a
-            href="#contact"
-            className="group/btn inline-flex items-center gap-3 text-[11px] md:text-[12px] font-mono font-medium tracking-[0.18em] uppercase bg-[rgba(10,24,23,0.75)] text-[#DCE9E2] border border-[rgba(92,242,176,0.28)] hover:border-[rgba(92,242,176,0.55)] hover:text-[#5CF2B0] hover:bg-[rgba(10,24,23,0.92)] px-8 md:px-10 py-4 md:py-4.5 rounded-xl backdrop-blur-md transition-all duration-300 hover:scale-[1.03] shadow-[0_8px_24px_-6px_rgba(0,0,0,0.85),0_0_24px_-6px_rgba(92,242,176,0.22)] hover:shadow-[0_12px_32px_-6px_rgba(0,0,0,0.95),0_0_32px_-4px_rgba(92,242,176,0.4)] select-none"
+          <div className="flex flex-wrap gap-2.5 mb-9">
+            {COMPANY.commitments.map((item) => (
+              <span
+                key={item}
+                className="text-[11px] font-mono text-[#E8F0F4]/90 bg-[#0B2239]/80 border border-[rgba(34,199,214,0.2)] px-3.5 py-1.5 rounded-full"
+              >
+                {item}
+              </span>
+            ))}
+          </div>
+
+          <Link
+            href="/contact"
+            className="nq-btn-luxury group/btn inline-flex items-center gap-3 text-[11.5px] md:text-[12px] font-semibold tracking-[0.16em] uppercase bg-[#0E849A] text-white border border-[rgba(34,199,214,0.45)] px-8 py-4 rounded-md hover:bg-[#14A3BA] hover:-translate-y-0.5 transition-all duration-300 shadow-[0_14px_34px_rgba(14,132,154,0.36)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#22C7D6]"
           >
             <span>Start a Project</span>
-            <ArrowRight className="w-4 h-4 text-[#5CF2B0] transition-transform duration-300 group-hover/btn:translate-x-1" />
-          </a>
+            <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover/btn:translate-x-1" />
+          </Link>
         </div>
       </div>
     </section>

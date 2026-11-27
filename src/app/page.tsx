@@ -1,45 +1,69 @@
+import type { Metadata } from "next";
+import { buildRouteMetadata } from "@/lib/seo";
 import { HeroSection } from "@/components/ui/galaxy-interactive-hero-section";
+
+export const metadata: Metadata = buildRouteMetadata({
+  title: "NEURALQORE — Intelligence • Reimagined",
+  description:
+    "From intelligent AI systems and custom software to high-performance websites and mobile applications, NEURALQORE transforms business ideas into powerful digital solutions.",
+  path: "/",
+  ogTitle: "NEURALQORE — Intelligence • Reimagined",
+  ogDescription:
+    "Websites, mobile apps, custom software, CRM/ERP, AI automation, and digital products including Lily AI and MedBridge.",
+});
 import About from "@/components/About";
-import BusinessFoundation from "@/components/BusinessFoundation";
 import Services from "@/components/Services";
+import WhyChooseUs from "@/components/WhyChooseUs";
+import IndustriesSection from "@/components/IndustriesSection";
+import Features from "@/components/Features";
+import Technology from "@/components/Technology";
+import BusinessOutcomes from "@/components/BusinessOutcomes";
+import ProductEcosystemSection from "@/components/ProductEcosystemSection";
 import FeaturedWork from "@/components/FeaturedWork";
 import Process from "@/components/Process";
-import WhyChooseUs from "@/components/WhyChooseUs";
-import Features from "@/components/Features";
-import BusinessOutcomes from "@/components/BusinessOutcomes";
-import Technology from "@/components/Technology";
-import Team from "@/components/Team";
 import FinalCTA from "@/components/FinalCTA";
-import Footer from "@/components/Footer";
-import HeroToAboutTransition from "@/components/HeroToAboutTransition";
-import AboutToServicesTransition from "@/components/AboutToServicesTransition";
-import ServicesToWorkTransition from "@/components/ServicesToWorkTransition";
-import WorkToProcessTransition from "@/components/WorkToProcessTransition";
-import ProcessToTechnologyTransition from "@/components/ProcessToTechnologyTransition";
-import TechnologyToCTATransition from "@/components/TechnologyToCTATransition";
+import { CinematicSectionDivider } from "@/components/motion/CinematicPrimitives";
 
 export default function Home() {
   return (
-    <main className="bg-[#06060a] text-[#DCE9E2] min-h-screen">
+    <main className="bg-[#061322] text-[#E8F0F4] min-h-screen">
+      {/* 1. Cinematic Hero Section */}
       <HeroSection />
-      <HeroToAboutTransition />
+
+      {/* 2. Company Introduction */}
       <About />
-      <AboutToServicesTransition />
-      <BusinessFoundation />
+
+      <CinematicSectionDivider label="Practice Areas" />
+
+      {/* 3. Core Services Overview */}
       <Services />
-      <ServicesToWorkTransition />
-      <FeaturedWork />
-      <WorkToProcessTransition />
-      <Process />
-      <ProcessToTechnologyTransition />
+
+      {/* 4. Why Choose NEURALQORE */}
       <WhyChooseUs />
-      <BusinessOutcomes />
+
+      {/* 5. Industries We Serve */}
+      <IndustriesSection />
+
+      <CinematicSectionDivider label="Engineering Stack" />
+
+      {/* 6. Technology & Engineering Capabilities */}
       <Features />
       <Technology />
-      <TechnologyToCTATransition />
-      <Team />
+      <BusinessOutcomes />
+
+      <CinematicSectionDivider label="Product Ecosystem" />
+
+      {/* 7. Product Ecosystem (Lily AI & MedBridge) */}
+      <ProductEcosystemSection />
+
+      {/* 8. Featured Work & Project Showcase */}
+      <FeaturedWork />
+
+      {/* 9. Six-Step Working Process */}
+      <Process />
+
+      {/* 10. Consultation CTA (11. Global Footer in layout.tsx) */}
       <FinalCTA />
-      <Footer />
     </main>
   );
 }
