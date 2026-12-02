@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
 import { ArrowRight, ShieldCheck, Layers, MonitorSmartphone, CheckSquare, MessageSquareCode } from "lucide-react";
 import {
   DETAILED_PROCESS_STAGES,
@@ -8,6 +7,7 @@ import {
   QUALITY_PRINCIPLES,
 } from "@/data/process";
 import ProcessTimelineInteractive from "@/components/process/ProcessTimelineInteractive";
+import ProcessHeroVideoBackground from "@/components/process/ProcessHeroVideoBackground";
 import BreadcrumbStructuredData from "@/components/shared/BreadcrumbStructuredData";
 import { buildRouteMetadata } from "@/lib/seo";
 import { motionDelay } from "@/components/motion/CinematicPrimitives";
@@ -40,19 +40,7 @@ export default function ProcessPage() {
 
       {/* 1. Editorial Lifecycle Hero */}
       <section className="relative min-h-[68svh] flex items-center pt-[128px] md:pt-[148px] pb-16 md:pb-22 bg-[#061322] border-b border-[rgba(232,240,244,0.08)] overflow-hidden">
-        <div className="nq-intro-settle absolute inset-0 pointer-events-none">
-          <Image
-            src="/images/nq-outcomes-editorial.jpg"
-            alt=""
-            fill
-            sizes="100vw"
-            priority
-            className="object-cover opacity-40"
-            aria-hidden="true"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#061322] via-[#061322]/85 to-[#061322]/60" />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#061322]/45 via-transparent to-[#061322]" />
-        </div>
+        <ProcessHeroVideoBackground />
 
         <div className="relative mx-auto max-w-[1440px] px-6 md:px-10 lg:px-16 w-full z-10">
           <nav aria-label="Breadcrumb" className="nq-intro-fade mb-7 flex flex-wrap items-center gap-2 text-[12px] text-[#B8C5D0]/80">

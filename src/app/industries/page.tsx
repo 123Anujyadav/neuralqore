@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
 import { ArrowRight, ArrowUpRight, Globe, Smartphone, Database, Bot, Workflow, LifeBuoy } from "lucide-react";
 import { INDUSTRIES, CROSS_INDUSTRY_CAPABILITIES } from "@/data/industries";
 import IndustryExplorer from "@/components/industries/IndustryExplorer";
+import IndustriesHeroVideoBackground from "@/components/industries/IndustriesHeroVideoBackground";
 import BreadcrumbStructuredData from "@/components/shared/BreadcrumbStructuredData";
 import { buildRouteMetadata } from "@/lib/seo";
 import { motionDelay } from "@/components/motion/CinematicPrimitives";
@@ -35,19 +35,7 @@ export default function IndustriesPage() {
 
       {/* 1. Editorial Sector Hero */}
       <section className="relative min-h-[68svh] flex items-center pt-[128px] md:pt-[148px] pb-16 md:pb-22 bg-[#061322] border-b border-[rgba(232,240,244,0.08)] overflow-hidden">
-        <div className="nq-intro-settle absolute inset-0 pointer-events-none">
-          <Image
-            src="/images/nq-industry-retail.jpg"
-            alt=""
-            fill
-            sizes="100vw"
-            priority
-            className="object-cover opacity-45"
-            aria-hidden="true"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#061322] via-[#061322]/85 to-[#061322]/60" />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#061322]/45 via-transparent to-[#061322]" />
-        </div>
+        <IndustriesHeroVideoBackground />
 
         <div className="relative mx-auto max-w-[1440px] px-6 md:px-10 lg:px-16 w-full z-10">
           <nav aria-label="Breadcrumb" className="nq-intro-fade mb-7 flex flex-wrap items-center gap-2 text-[12px] text-[#B8C5D0]/80">
@@ -114,27 +102,40 @@ export default function IndustriesPage() {
 
           <div data-reveal-stagger="" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {INDUSTRIES.map((sector) => (
-              <div key={sector.slug} className="nq-paper-card nq-lift rounded-xl p-6 flex flex-col justify-between">
+              <Link
+                key={sector.slug}
+                href={sector.href}
+                className="group nq-paper-card nq-lift rounded-xl p-6 flex flex-col justify-between focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E849A]"
+              >
                 <div>
-                  <div className="text-[10.5px] font-medium uppercase tracking-[0.16em] text-[#0E849A] mb-2">
-                    {sector.categoryGroup}
+                  <div className="flex items-center justify-between gap-2 mb-2">
+                    <span className="text-[10.5px] font-medium uppercase tracking-[0.16em] text-[#0E849A]">
+                      {sector.categoryGroup}
+                    </span>
+                    <ArrowUpRight className="w-4 h-4 text-[#0E849A]/70 group-hover:text-[#0E849A] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0" />
                   </div>
-                  <h3 className="text-[19px] font-display font-light text-[#061322] mb-2">
+                  <h3 className="text-[19px] font-display font-light text-[#061322] group-hover:text-[#0E849A] transition-colors mb-2">
                     {sector.name}
                   </h3>
                   <p className="text-[13px] text-[#455A6C] leading-relaxed mb-4">{sector.summary}</p>
                 </div>
-                <div className="flex flex-wrap gap-1.5 pt-3 border-t border-[#DCE4EC]">
-                  {sector.recommendedSolutions.map((sol) => (
-                    <span
-                      key={sol}
-                      className="text-[10.5px] text-[#061322]/85 bg-[#F4F7FA] border border-[#DCE4EC] px-2.5 py-0.5 rounded-sm"
-                    >
-                      {sol}
-                    </span>
-                  ))}
+                <div className="space-y-3 pt-3 border-t border-[#DCE4EC]">
+                  <div className="flex flex-wrap gap-1.5">
+                    {sector.recommendedSolutions.map((sol) => (
+                      <span
+                        key={sol}
+                        className="text-[10.5px] text-[#061322]/85 bg-[#F4F7FA] border border-[#DCE4EC] px-2.5 py-0.5 rounded-sm"
+                      >
+                        {sol}
+                      </span>
+                    ))}
+                  </div>
+                  <div className="text-[11px] font-medium uppercase tracking-[0.14em] text-[#0E849A] flex items-center gap-1">
+                    <span>Explore Sector</span>
+                    <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+                  </div>
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
         </div>

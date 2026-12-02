@@ -1,16 +1,26 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type KeyboardEvent } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion, AnimatePresence } from "motion/react";
 import { PANEL_ENTER, PANEL_EXIT } from "@/components/motion/tokens";
-import { ArrowRight, AlertTriangle, Lightbulb, Layers, Building2 } from "lucide-react";
+import { ArrowRight, ArrowUpRight, AlertTriangle, Lightbulb, Layers, Building2 } from "lucide-react";
 import { INDUSTRIES } from "@/data/industries";
 
 export default function IndustryExplorer() {
   const [selectedSlug, setSelectedSlug] = useState(INDUSTRIES[0].slug);
   const current = INDUSTRIES.find((i) => i.slug === selectedSlug) || INDUSTRIES[0];
+
+  function handleTabKeyDown(e: KeyboardEvent<HTMLButtonElement>, idx: number) {
+    if (e.key === "ArrowDown" || e.key === "ArrowRight") {
+      e.preventDefault();
+      setSelectedSlug(INDUSTRIES[(idx + 1) % INDUSTRIES.length].slug);
+    } else if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
+      e.preventDefault();
+      setSelectedSlug(INDUSTRIES[(idx - 1 + INDUSTRIES.length) % INDUSTRIES.length].slug);
+    }
+  }
 
   return (
     <div className="space-y-12">
@@ -23,7 +33,7 @@ export default function IndustryExplorer() {
           data-reveal-stagger="40"
           className="lg:col-span-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5"
         >
-          {INDUSTRIES.map((sector) => {
+          {INDUSTRIES.map((sector, idx) => {
             const isSelected = sector.slug === selectedSlug;
             return (
               <button
@@ -32,6 +42,7 @@ export default function IndustryExplorer() {
                 role="tab"
                 aria-selected={isSelected}
                 onClick={() => setSelectedSlug(sector.slug)}
+                onKeyDown={(e) => handleTabKeyDown(e, idx)}
                 className={`text-left rounded-xl px-4 py-3.5 border transition-all duration-200 flex items-center justify-between gap-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#22C7D6] ${
                   isSelected
                     ? "nq-luxury-card border-[#22C7D6]"
@@ -142,13 +153,23 @@ export default function IndustryExplorer() {
                     ))}
                   </div>
 
-                  <Link
-                    href="/contact"
-                    className="nq-btn-luxury inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.14em] bg-[#0E849A] text-white border border-[rgba(34,199,214,0.45)] px-5 py-2.5 rounded-md hover:bg-[#14A3BA] transition-colors shrink-0"
-                  >
-                    <span>Discuss Your Sector</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
+                  <div className="flex flex-wrap items-center gap-3 shrink-0">
+                    <Link
+                      href={current.href}
+                      className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-[0.14em] text-[#E8F0F4] bg-[#0B2239]/85 border border-[rgba(34,199,214,0.28)] px-4 py-2.5 rounded-md hover:border-[#22C7D6] hover:text-[#22C7D6] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#22C7D6]"
+                    >
+                      <span>View Sector Page</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </Link>
+
+                    <Link
+                      href={`/contact?service=${current.primaryContactService}`}
+                      className="nq-btn-luxury inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.14em] bg-[#0E849A] text-white border border-[rgba(34,199,214,0.45)] px-5 py-2.5 rounded-md hover:bg-[#14A3BA] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#22C7D6]"
+                    >
+                      <span>Discuss Your Sector</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                  </div>
                 </div>
               </div>
             </motion.div>

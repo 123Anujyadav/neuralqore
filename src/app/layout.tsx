@@ -97,6 +97,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${geistMono.variable} ${fraunces.variable} ${instrumentSans.variable} h-full`}
     >
       <body className="min-h-full bg-[#061322] text-[#EAF2F6] selection:bg-[#0E849A]/30 selection:text-white font-body">

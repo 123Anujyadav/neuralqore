@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { useReducedMotion } from "motion/react";
+import { useHydrationSafeReducedMotion } from "@/components/motion/useHydrationSafeReducedMotion";
 
 interface CinematicMediaBackdropProps {
   posterSrc: string;
@@ -26,7 +26,7 @@ export default function CinematicMediaBackdrop({
 }: CinematicMediaBackdropProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const prefersReduced = useReducedMotion();
+  const prefersReduced = useHydrationSafeReducedMotion();
   const [isInView, setIsInView] = useState(true);
 
   useEffect(() => {

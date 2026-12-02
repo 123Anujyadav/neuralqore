@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { MapPin, CheckCircle2, Code2, ShieldCheck, Users, Layers, ArrowRight } from "lucide-react";
-import PageHero from "@/components/PageHero";
+import AboutHeroVideoBackground from "@/components/about/AboutHeroVideoBackground";
 import BusinessFoundation from "@/components/BusinessFoundation";
 import ProductEcosystemSection from "@/components/ProductEcosystemSection";
 import FinalCTA from "@/components/FinalCTA";
@@ -9,7 +9,7 @@ import { COMPANY, WHY_CHOOSE_NEURALQORE } from "@/data/company";
 import { CLIENT_VALUE_LAYERS } from "@/data/services";
 import { CLIENT_SIX_STEPS, TYPICAL_TIMELINES } from "@/data/process";
 import { buildRouteMetadata } from "@/lib/seo";
-import { CinematicReveal, SpotlightSurface } from "@/components/motion/CinematicPrimitives";
+import { CinematicReveal, SpotlightSurface, motionDelay } from "@/components/motion/CinematicPrimitives";
 import { keepCompounds } from "@/lib/typography";
 
 export const metadata: Metadata = buildRouteMetadata({
@@ -71,15 +71,60 @@ const engineeringCulturePillars = [
 export default function AboutPage() {
   return (
     <main className="bg-[#061322] text-[#E8F0F4]">
-      <PageHero
-        eyebrow="About NEURALQORE"
-        title="A Varanasi Team That Takes Your Business"
-        accentWord="Digital."
-        description="NEURALQORE is a Varanasi-based IT development company helping local businesses and growing enterprises go digital with websites, mobile apps, CRMs, custom software, and AI solutions handled under one roof."
-        breadcrumbs={[{ label: "About" }]}
-        primaryCta={{ label: "Book Free Consultation", href: "/contact" }}
-        secondaryCta={{ label: "Explore Our Services", href: "/services" }}
-      />
+      <section className="relative pt-[136px] md:pt-[162px] pb-20 md:pb-26 bg-[#061322] border-b border-[rgba(232,240,244,0.08)] overflow-hidden">
+        <AboutHeroVideoBackground />
+
+        {/* Quiet bottom champagne rule */}
+        <div className="absolute bottom-0 left-0 right-0 nq-champagne-rule opacity-45 pointer-events-none z-10" />
+
+        <div className="relative mx-auto max-w-[1440px] px-6 md:px-10 lg:px-16 z-10">
+          <nav aria-label="Breadcrumb" className="nq-intro-fade mb-8 flex flex-wrap items-center gap-2 text-[12px] text-[#B8C5D0]/80">
+            <Link href="/" className="hover:text-[#E8F0F4] transition-colors">
+              Home
+            </Link>
+            <span className="inline-flex items-center gap-2">
+              <span className="text-[#C6A76A]/65">/</span>
+              <span className="text-[#E8F0F4]">About</span>
+            </span>
+          </nav>
+
+          <div style={motionDelay(0.08)} className="nq-intro flex flex-wrap items-center gap-4 mb-6">
+            <div className="inline-flex items-center gap-3">
+              <span className="w-7 h-px bg-[#C6A76A]" />
+              <span className="text-[11px] font-medium tracking-[0.2em] text-[#C6A76A] uppercase">
+                About NEURALQORE
+              </span>
+            </div>
+          </div>
+
+          <h1 style={motionDelay(0.16)} className="nq-intro-mask text-[clamp(2.4rem,5.2vw,4.5rem)] font-display font-light leading-[1.03] tracking-[-0.028em] text-[#E8F0F4] max-w-[940px] mb-6">
+            A Varanasi Team That Takes Your Business{" "}
+            <span className="italic font-normal text-[#C6A76A]">
+              Digital.
+            </span>
+          </h1>
+
+          <p style={motionDelay(0.34)} className="nq-intro text-[16px] md:text-[18.5px] leading-[1.72] text-[#B8C5D0] max-w-[740px]">
+            NEURALQORE is a Varanasi-based IT development company helping local businesses and growing enterprises go digital with websites, mobile apps, CRMs, custom software, and AI solutions handled under one roof.
+          </p>
+
+          <div style={motionDelay(0.46)} className="nq-intro mt-9 flex flex-wrap items-center gap-4">
+            <Link
+              href="/contact"
+              className="nq-btn-luxury inline-flex items-center gap-2.5 text-[11.5px] font-semibold tracking-[0.16em] uppercase bg-[#0E849A] text-white border border-[rgba(34,199,214,0.45)] px-7 py-3.5 rounded-md hover:bg-[#14A3BA] hover:-translate-y-0.5 shadow-[0_12px_28px_rgba(14,132,154,0.32)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#22C7D6]"
+            >
+              <span>Book Free Consultation</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+            <Link
+              href="/services"
+              className="nq-btn-luxury inline-flex items-center gap-2 text-[11.5px] font-mono tracking-[0.14em] uppercase text-[#E8F0F4] border border-[rgba(184,197,208,0.26)] bg-[#0B2239]/75 backdrop-blur-md px-6 py-3.5 rounded-md hover:border-[#22C7D6] hover:text-[#22C7D6] transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#22C7D6]"
+            >
+              Explore Our Services
+            </Link>
+          </div>
+        </div>
+      </section>
 
       {/* Company Introduction + Our Mission */}
       <section className="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-16 py-20 md:py-26">

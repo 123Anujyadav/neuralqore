@@ -11,7 +11,7 @@ import {
   ArrowRight,
   CheckCircle2,
 } from "lucide-react";
-import { motion, AnimatePresence, useReducedMotion } from "motion/react";
+import { motion, AnimatePresence } from "motion/react";
 import { PANEL_ENTER, PANEL_EXIT } from "@/components/motion/tokens";
 
 const DASHBOARD_TABS = [
@@ -121,7 +121,6 @@ const WORKFLOW_STAGES = [
 export default function MedBridgeWorkflowShowcase() {
   const [activeTabId, setActiveTabId] = useState(DASHBOARD_TABS[0].id);
   const [activeStage, setActiveStage] = useState(0);
-  const prefersReduced = useReducedMotion();
   const activeTab = DASHBOARD_TABS.find((t) => t.id === activeTabId) || DASHBOARD_TABS[0];
 
   return (
@@ -161,12 +160,12 @@ export default function MedBridgeWorkflowShowcase() {
             })}
           </div>
 
-          <AnimatePresence mode="wait">
+          <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={activeTab.id}
-              initial={prefersReduced ? false : { opacity: 0, y: 8 }}
+              initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0, transition: PANEL_ENTER }}
-              exit={prefersReduced ? undefined : { opacity: 0, y: -6, transition: PANEL_EXIT }}
+              exit={{ opacity: 0, y: -6, transition: PANEL_EXIT }}
               className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start"
             >
               <div className="lg:col-span-6 space-y-4">

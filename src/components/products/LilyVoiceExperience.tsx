@@ -2,8 +2,9 @@
 
 import { useState, useEffect, useRef } from "react";
 import { Mic, Volume2, Languages, History, MessageSquare } from "lucide-react";
-import { motion, AnimatePresence, useReducedMotion } from "motion/react";
+import { motion, AnimatePresence } from "motion/react";
 import { MICRO, PANEL_ENTER, PANEL_EXIT } from "@/components/motion/tokens";
+import { useHydrationSafeReducedMotion } from "@/components/motion/useHydrationSafeReducedMotion";
 
 type VoiceState = "idle" | "listening" | "processing" | "responding";
 type LanguageMode = "en" | "hi";
@@ -62,7 +63,7 @@ export default function LilyVoiceExperience() {
   const [selectedScenario, setSelectedScenario] = useState<PromptScenario>(SCENARIOS[0]);
   const [tick, setTick] = useState(0);
   const timersRef = useRef<ReturnType<typeof setTimeout>[]>([]);
-  const prefersReduced = useReducedMotion();
+  const prefersReduced = useHydrationSafeReducedMotion();
 
   useEffect(() => {
     return () => {
@@ -169,12 +170,12 @@ export default function LilyVoiceExperience() {
               })}
             </div>
 
-            <AnimatePresence mode="wait">
+            <AnimatePresence mode="wait" initial={false}>
               <motion.p
                 key={voiceState}
-                initial={prefersReduced ? false : { opacity: 0, y: 4 }}
+                initial={{ opacity: 0, y: 4 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={prefersReduced ? undefined : { opacity: 0, y: -4 }}
+                exit={{ opacity: 0, y: -4 }}
                 transition={MICRO}
                 className="text-[14px] text-[#B8C5D0] max-w-[440px]"
               >
@@ -222,12 +223,12 @@ export default function LilyVoiceExperience() {
                 <Volume2 className="w-4 h-4 text-[#B8C5D0]" />
               </div>
 
-              <AnimatePresence mode="wait">
+              <AnimatePresence mode="wait" initial={false}>
                 <motion.div
                   key={`${selectedScenario.id}-${language}`}
-                  initial={prefersReduced ? false : { opacity: 0, y: 6 }}
+                  initial={{ opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0, transition: PANEL_ENTER }}
-                  exit={prefersReduced ? undefined : { opacity: 0, y: -4, transition: PANEL_EXIT }}
+                  exit={{ opacity: 0, y: -4, transition: PANEL_EXIT }}
                   className="space-y-3"
                 >
                   <div className="nq-inset rounded-xl bg-[#061322]/90 border border-[rgba(184,197,208,0.14)] p-4">

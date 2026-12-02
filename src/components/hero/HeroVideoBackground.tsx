@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import Image from "next/image";
-import { useReducedMotion } from "motion/react";
+import { useHydrationSafeReducedMotion } from "@/components/motion/useHydrationSafeReducedMotion";
 
 interface NetworkInfoLike {
   saveData?: boolean;
@@ -10,13 +10,13 @@ interface NetworkInfoLike {
 
 /**
  * Full-bleed muted neural-network hero video background with immediate static poster
- * fallback, IntersectionObserver pause-on-scroll, Data-Saver awareness, and strict
+ * fallback, IntersectionObserver pause-on-scroll, Data-Saver awareness, and hydration-safe
  * prefers-reduced-motion compliance. Zero state churn during playback.
  */
 export default function HeroVideoBackground() {
   const containerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const prefersReduced = useReducedMotion();
+  const prefersReduced = useHydrationSafeReducedMotion();
 
   useEffect(() => {
     const video = videoRef.current;
